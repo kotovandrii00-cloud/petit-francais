@@ -26,6 +26,14 @@ test('checking accepts typography and case, requires French accents and nonempty
  assert.equal(grade("n'",['n’']).correct,true);
  assert.equal(complete('Elle ___ est pas là.',"n’"),'Elle n’est pas là.');
 });
+test('PDF links account for missing pages in the supplied grammar scan',()=>{
+ assert.deepEqual(data.lessons.filter(l=>!l.pdfPage).map(l=>l.id),[42,47,48,60]);
+ assert.equal(data.lessons[40].pdfPage,104);
+ assert.equal(data.lessons[42].pdfPage,108);
+ assert.equal(data.lessons[48].pdfPage,118);
+ assert.equal(data.lessons[58].pdfPage,142);
+ data.lessons.forEach(l=>assert.ok((l.pdfPage||l.relatedPdfPage)>0&&(l.pdfPage||l.relatedPdfPage)<=154));
+});
 test('all 39 verbs provide six forms across five tenses',()=>{
  assert.equal(data.verbs.length,39);
  data.verbs.forEach(v=>['present','past','imperfect','future','near'].forEach(t=>{
