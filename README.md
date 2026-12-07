@@ -43,4 +43,4 @@ npm run serve
 
 `scripts/build-content.py` воспроизводит `dist/content.json`. После изменения учебного материала запустите `npm run build:content` и тесты. Увеличьте версию кэша в `dist/sw.js` при обновлении набора ресурсов.
 
-Публикация: GitHub Pages через `.github/workflows/pages.yml`. Источник Pages — GitHub Actions. Пуш в main запускает проверку и публикацию папки dist; подробности в [документации GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+Публикация: стандартный GitHub Pages из корня ветки `gh-pages`. В main хранится исходный проект, а в gh-pages — только содержимое dist. После коммита изменений в main выполните `bash scripts/publish.sh`: скрипт запускает проверки и публикует статические файлы. `.github/workflows/pages.yml` дополнительно проверяет курс при пуше в main. Подробности настройки источника — в [документации GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
